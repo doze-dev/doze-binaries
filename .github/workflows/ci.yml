@@ -13,7 +13,8 @@
 name: ci
 
 on:
-  pull_request:
+  # Pull requests no longer start it since 2026-12-25: this repository is archived (README.md).
+  workflow_dispatch:
 
 permissions:
   contents: read

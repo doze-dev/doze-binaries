@@ -1,11 +1,35 @@
 # doze-binaries
 
-> [!WARNING]
-> **Still in active development.** This project is not cleared for use yet. Expect breaking changes, and do not rely on it for real work.
+> [!IMPORTANT]
+> **Archived.** Nothing is built, checked or published here any more, and no fix is coming, security fixes of the
+> databases included.
 
-Prebuilt database-engine binaries for [doze](https://github.com/doze-dev/doze) —
-built in CI, published to a rolling GitHub release, and consumed by doze as a
-binary **mirror**. No third-party repackagers: doze controls the whole chain.
+[doze](https://github.com/doze-dev/doze) runs databases as containers now, from each program's own image:
+
+```sh
+doze add postgres        # writes the block into doze.hcl; also valkey, kvrocks, mariadb, temporal, mongo
+```
+
+```hcl
+container "db" {
+  image = "postgres:18"
+  port  = 5432
+  env   = { POSTGRES_PASSWORD = "dev" }
+
+  volume "data" { path = "/var/lib/postgresql" }
+}
+```
+
+This repository built the engines that doze's database modules ran. Those modules are gone. The
+[releases](https://github.com/doze-dev/doze-binaries/releases) stay, unchanged, so that a doze from before that, with
+a `doze.lock` that names one of these builds, can still fetch it. Do not use them for anything new.
+
+What follows is how it worked, as it was written then.
+
+## What it was
+
+Prebuilt database-engine binaries for doze: built in CI, published to a rolling GitHub release, and consumed by doze
+as a binary **mirror**. No third-party repackagers: doze controlled the whole chain.
 
 **Engines & platforms**
 
@@ -63,7 +87,7 @@ recipes/<engine>/build.sh  build one (version, triple) into an archive
 .github/workflows/
   release.yml                push/dispatch -> one build-engine call per engine
   build-engine.yml           reusable: plan -> build matrix -> publish (per engine)
-  verify.yml                 weekly: re-smoke every PUBLISHED artifact
+  verify.yml                 re-smoke every PUBLISHED artifact (was weekly)
   ci.yml                     PR checks: dzb tests, shell lint, one recipe build
 ```
 
@@ -114,7 +138,7 @@ export DOZE_MIRROR=https://bin.mycorp.dev        # ...mycorp.dev/postgres, /valk
 doze resolves a major version through `index.yaml`, downloads the per-triple
 archive, verifies its SHA-256, and records the pin in `doze.lock`.
 
-## Releasing
+## Releasing (no longer done)
 
 Run the **release** workflow — manual dispatch, or automatically when
 `versions.yaml`, `recipes/`, `scripts/`, or `cmd/` change on `main`.
