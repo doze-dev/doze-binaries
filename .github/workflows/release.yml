@@ -15,9 +15,7 @@ on:
           just one. Applies to whichever engine(s) own those versions.
         required: false
         default: ""
-  push:
-    branches: [main]
-    paths: [versions.yaml, recipes/**, scripts/**, cmd/**, .github/workflows/**]
+  # A push no longer starts it since 2026-12-25: this repository is archived (README.md).
 
 permissions:
   contents: write
